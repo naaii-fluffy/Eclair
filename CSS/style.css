@@ -1,10 +1,4 @@
-/* 
-   BOOTSTRAP 5 CUSTOM CSS FOR ÉCLAIR CAFÉ
-   Bootstrap handles most of the layout, we add custom styling for aesthetics
-*/
-html {
-    scroll-behavior: smooth;
-}
+/* BOOTSTRAP 5 CUSTOM CSS FOR ÉCLAIR CAFÉ*/
 
 body {
     font-family: 'Poppins', sans-serif;
@@ -25,7 +19,7 @@ html {
    NAVIGATION (NAVBAR)
    =========================== */
 .custom-navbar {
-    background: #D4A574 !important;
+    background: #D4A574;
     backdrop-filter: blur(10px);
     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
     padding: 1.2rem 0;
@@ -36,12 +30,12 @@ html {
     font-family: 'Playfair Display', serif;
     font-size: 2rem;
     font-weight: 700;
-    color: #8B4513 !important;
+    color: #FFE7E9;
     letter-spacing: 1px;
 }
 
 .navbar-nav .nav-link {
-    color: #333 !important;
+    color: #333;
     font-weight: 500;
     font-size: 0.95rem;
     margin-left: 1.5rem;
@@ -61,7 +55,7 @@ html {
 }
 
 .navbar-nav .nav-link:hover {
-    color: #8B4513 !important;
+    color: #8B4513;
 }
 
 .navbar-nav .nav-link:hover::after {
@@ -73,7 +67,7 @@ html {
    =========================== */
 .hero {
     height: 100vh;
-    background: linear-gradient(135deg, #D4A574 0%, #8B4513 100%);
+    background: linear-gradient(135deg, #D4A574 0%, #FFE7E9 100%);
     position: relative;
     overflow: hidden;
 }
@@ -122,8 +116,8 @@ html {
 
 /* CTA Button */
 .cta-button {
-    background: white !important;
-    color: #8B4513 !important;
+    background: white;
+    color: #8B4513;
     border: none !important;
     border-radius: 50px !important;
     padding: 1rem 3rem !important;
@@ -182,11 +176,9 @@ html {
     background: #D4A574;
 }
 
-/* ===========================
-   ABOUT SECTION
-   =========================== */
+/*ABOUT SECTION*/
 .about {
-    background: linear-gradient(to bottom, #ffffff, #faf8f5);
+    background: linear-gradient(to bottom, #fedddd, #faf8f5);
 }
 
 .about-text p {
@@ -219,7 +211,7 @@ html {
    MENU SECTION
    =========================== */
 .menu {
-    background: white;
+    background: rgb(175, 74, 74);
 }
 
 /* Bootstrap Card Customization */
@@ -240,8 +232,19 @@ html {
     height: 220px;
     background-size: cover;
     background-position: center;
+    height: 150px;
+}
+.detail-image{
+    height: 310px;
+    border-radius: 9px;
 }
 
+/*mobile friendly*/
+@media(max-width: 768px){
+    .detail-image{
+        height: 250px;
+    }
+}
 .menu-image.coffee {
     background: linear-gradient(135deg, #6B4423 0%, #3d2817 100%);
 }
@@ -313,7 +316,7 @@ html {
    CONTACT SECTION
    =========================== */
 .contact {
-    background: linear-gradient(135deg, #faf8f5 0%, #ffffff 100%);
+    background: linear-gradient(135deg, #fdd292 0%, #fedada 100%);
 }
 
 .info-item {
@@ -346,23 +349,46 @@ html {
 /* ===========================
    RESPONSIVE ADJUSTMENTS
    =========================== */
-@media (max-width: 768px) {
-    .feature {
-        margin-bottom: 1rem;
+@media (max-width: 991px) {
+    .navbar-nav .nav-link {
+        margin-left: 0;
+        margin-bottom: 0.5rem;
     }
 }
 
-
 @media (max-width: 768px) {
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
     .section-title {
-        font-size: 2rem;
+        font-size: 1.8rem;
+    }
+
+    .cta-button {
+        padding: 0.8rem 2rem;
+    }
+
+   
+    .menu-image {
+        height: 150px;
+    }
+
+    .card-title {
+        font-size: 1rem;
+    }
+
+    .card-text {
+        font-size: 0.85rem;
     }
 
     .price {
-        font-size: 1.4rem;
-    }
-
-    .menu-image {
-        height: 180px;
+        font-size: 1.3rem;
     }
 }
+
+

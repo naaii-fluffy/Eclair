@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Calculator | Éclair Café</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Calculator page CSS -->
+    <link href="CSS/calculator.css" rel="stylesheet">
+</head>
+
+<body class="calculator-page">
+
+<!-- Navigation -->
+<nav class="product-nav">
+    <div class="container">
+        <a href="index.html" class="nav-brand">Éclair</a>
+        <a href="index.html#menu" class="nav-back"> Back to Menu</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="calculator-hero">
+    <div class="container">
+        <div class="hero-badge">🧮 Order Tool</div>
+        <h1 class="calculator-main-title">Order<br><span>Calculator</span></h1>
+        <p class="hero-tagline">Calculate your total with ease</p>
+    </div>
+</section>
+
+<!-- Calculator Section -->
+<section class="calculator-content">
+    <div class="container">
+        <div class="calculator-container">
+            <h3 class="calculator-title">☕ Calculate Your Total</h3>
+            <p class="calculator-subtitle">Add up your coffee & pastry orders</p>
+            
+            <!-- Display -->
+            <div class="calculator-display">
+                <div class="display-label">Current Total</div>
+                <div class="display-value" id="display">Rs 0</div>
+                <div class="display-message" id="message">Ready to calculate</div>
+            </div>
+            
+            <!-- Calculator Buttons -->
+            <div class="calculator-buttons">
+                <!-- Row 1 -->
+                <button class="calc-btn clear" id="btnClear">C</button>
+                <button class="calc-btn operator" id="btnDivide">÷</button>
+                <button class="calc-btn operator" id="btnMultiply">×</button>
+                <button class="calc-btn operator" id="btnDelete">⌫</button>
+                
+                <!-- Row 2 -->
+                <button class="calc-btn number" id="btn7">7</button>
+                <button class="calc-btn number" id="btn8">8</button>
+                <button class="calc-btn number" id="btn9">9</button>
+                <button class="calc-btn operator" id="btnMinus">−</button>
+                
+                <!-- Row 3 -->
+                <button class="calc-btn number" id="btn4">4</button>
+                <button class="calc-btn number" id="btn5">5</button>
+                <button class="calc-btn number" id="btn6">6</button>
+                <button class="calc-btn operator" id="btnPlus">+</button>
+                
+                <!-- Row 4 -->
+                <button class="calc-btn number" id="btn1">1</button>
+                <button class="calc-btn number" id="btn2">2</button>
+                <button class="calc-btn number" id="btn3">3</button>
+                <button class="calc-btn operator" id="btnPercent">%</button>
+                
+                <!-- Row 5 -->
+                <button class="calc-btn number zero" id="btn0">0</button>
+                <button class="calc-btn number" id="btnDot">.</button>
+                <button class="calc-btn equals" id="btnEquals">=</button>
+            </div>
+            
+            <!-- History -->
+            <div class="calculator-history">
+                <div class="history-title">Recent Calculations</div>
+                <div id="history">
+                    <p class="empty-history">No calculations yet. Start calculating!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Reference Section -->
+<section class="reference-section">
+    <div class="container">
+        <h2 class="section-heading text-center mb-5">Quick Price Reference</h2>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="reference-card">
+                    <h3 class="reference-title">☕ Coffee Menu</h3>
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span>Espresso Classic</span>
+                            <span class="price">Rs 90</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Cappuccino</span>
+                            <span class="price">Rs 130</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Double Espresso</span>
+                            <span class="price">Rs 140</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Latte</span>
+                            <span class="price">Rs 135</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Americano</span>
+                            <span class="price">Rs 120</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Flat White</span>
+                            <span class="price">Rs 145</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="reference-card">
+                    <h3 class="reference-title">🥐 Pastries</h3>
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span>Éclair Vanille</span>
+                            <span class="price">Rs 95</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Éclair Noisette Pralinée</span>
+                            <span class="price">Rs 130</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Éclair Chocolat</span>
+                            <span class="price">Rs 95</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Charlotte Revisitée</span>
+                            <span class="price">Rs 230</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Mocha Cake</span>
+                            <span class="price">Rs 230</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Cheesecakes</span>
+                            <span class="price">Rs 260</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tips Section -->
+<section class="tips-section">
+    <div class="container">
+        <h2 class="section-heading text-center mb-5">Calculator Tips</h2>
+        
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="tip-card">
+                    <div class="tip-icon">🔢</div>
+                    <h4 class="tip-title">Add Items</h4>
+                    <p class="tip-text">Use + to add multiple items together</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="tip-card">
+                    <div class="tip-icon">✖️</div>
+                    <h4 class="tip-title">Multiply</h4>
+                    <p class="tip-text">Use × if ordering multiple of the same item</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="tip-card">
+                    <div class="tip-icon">📊</div>
+                    <h4 class="tip-title">History</h4>
+                    <p class="tip-text">Check your last 5 calculations below</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="tip-card">
+                    <div class="tip-icon">🗑️</div>
+                    <h4 class="tip-title">Clear</h4>
+                    <p class="tip-text">Press C to start over anytime</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-card">
+            <h2 class="cta-title">Ready to Order?</h2>
+            <p class="cta-text">Visit us at Éclair Café to enjoy your perfectly calculated order!</p>
+            <div class="cta-buttons">
+                <a href="index.html#contact" class="btn cta-btn">Visit Us</a>
+                <a href="index.html#menu" class="btn menu-btn">View Menu</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="calculator-footer">
+    <div class="container text-center">
+        <p>&copy; 2025 Éclair Café. Crafted with love and coffee.</p>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Calculator JavaScript -->
+<script>
+// ===== CALCULATOR JAVASCRIPT =====
+
+// Calculator Variables
+let currentInput = '0';
+let previousInput = '';
+let operation = null;
+let history = [];
+
+// Get Elements
+const display = document.getElementById('display');
+const message = document.getElementById('message');
+const historyDiv = document.getElementById('history');
+
+// Number Buttons
+document.querySelectorAll('.calc-btn.number').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const value = this.textContent;
+        
+        if (currentInput === '0' && value !== '.') {
+            currentInput = value;
+        } else if (value === '.' && currentInput.includes('.')) {
+            return; // Don't add multiple dots
+        } else {
+            currentInput += value;
+        }
+        
+        updateDisplay();
+        message.textContent = 'Enter your amount';
+    });
+});
+
+// Operator Buttons
+document.getElementById('btnPlus').addEventListener('click', () => setOperation('+'));
+document.getElementById('btnMinus').addEventListener('click', () => setOperation('-'));
+document.getElementById('btnMultiply').addEventListener('click', () => setOperation('×'));
+document.getElementById('btnDivide').addEventListener('click', () => setOperation('÷'));
+document.getElementById('btnPercent').addEventListener('click', () => setOperation('%'));
+
+function setOperation(op) {
+    if (previousInput !== '' && operation !== null) {
+        calculate();
+    }
+    
+    operation = op;
+    previousInput = currentInput;
+    currentInput = '0';
+    message.textContent = `Operation: ${op}`;
+}
+
+// Equals Button
+document.getElementById('btnEquals').addEventListener('click', calculate);
+
+function calculate() {
+    if (operation === null || previousInput === '') return;
+    
+    let prev = parseFloat(previousInput);
+    let current = parseFloat(currentInput);
+    let result = 0;
+    
+    switch(operation) {
+        case '+':
+            result = prev + current;
+            break;
+        case '-':
+            result = prev - current;
+            break;
+        case '×':
+            result = prev * current;
+            break;
+        case '÷':
+            if (current === 0) {
+                message.textContent = 'Cannot divide by zero!';
+                return;
+            }
+            result = prev / current;
+            break;
+        case '%':
+            result = prev % current;
+            break;
+    }
+    
+    // Round to 2 decimal places
+    result = Math.round(result * 100) / 100;
+    
+    // Add to history
+    addToHistory(`${prev} ${operation} ${current} = Rs ${result}`);
+    
+    // Update display
+    currentInput = result.toString();
+    previousInput = '';
+    operation = null;
+    updateDisplay();
+    message.textContent = 'Calculation complete! ✓';
+}
+
+// Clear Button
+document.getElementById('btnClear').addEventListener('click', function() {
+    currentInput = '0';
+    previousInput = '';
+    operation = null;
+    updateDisplay();
+    message.textContent = 'Cleared! Ready for new calculation';
+});
+
+// Delete Button
+document.getElementById('btnDelete').addEventListener('click', function() {
+    if (currentInput.length > 1) {
+        currentInput = currentInput.slice(0, -1);
+    } else {
+        currentInput = '0';
+    }
+    updateDisplay();
+});
+
+// Update Display
+function updateDisplay() {
+    // Format with commas for thousands
+    const formatted = parseFloat(currentInput).toLocaleString('en-US', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+    });
+    
+    display.textContent = `Rs ${formatted}`;
+}
+
+// Add to History
+function addToHistory(calculation) {
+    history.unshift(calculation);
+    if (history.length > 5) {
+        history.pop(); // Keep only last 5 calculations
+    }
+    
+    // Update history display
+    if (history.length === 0) {
+        historyDiv.innerHTML = '<p class="empty-history">No calculations yet. Start calculating!</p>';
+    } else {
+        historyDiv.innerHTML = history.map(item => 
+            `<div class="history-item">${item}</div>`
+        ).join('');
+    }
+}
+
+// Initialize
+updateDisplay();
+</script>
+
+</body>
+</html>
