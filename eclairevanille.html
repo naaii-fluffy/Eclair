@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éclair Vanille | Éclair Café</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Éclair Vanille page CSS -->
+    <link href="CSS/eclairvanille.css" rel="stylesheet">
+</head>
+
+<body class="eclairvanille-page">
+
+<!-- Decorative Elements -->
+<div class="pastry-sparkle"></div>
+<div class="pastry-sparkle sparkle-2"></div>
+
+<!-- Navigation -->
+<nav class="product-nav">
+    <div class="container">
+        <a href="index.html" class="nav-brand">Éclair</a>
+        <a href="index.html#menu" class="nav-back">Back to Menu</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="product-hero">
+    <div class="container">
+        <div class="hero-badge">🥐 French Pastry</div>
+        <h1 class="product-title">Éclair<br><span>Vanille</span></h1>
+        <p class="hero-tagline">A classic French delight with vanilla cream</p>
+    </div>
+    <div class="scroll-hint">Scroll to explore</div>
+</section>
+
+<!-- Main Content -->
+<section class="product-content">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            
+            <!-- Image Side -->
+            <div class="col-lg-6">
+                <div class="image-wrapper">
+                    <div class="image-frame">
+                        <img src="images/éclairvanille.jpg" alt="Éclair Vanille" class="product-image">
+                        <div class="image-overlay">
+                            <span class="overlay-text">Handcrafted daily</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative Stats -->
+                    <div class="stat-badge stat-1">
+                        <div class="stat-number">12cm</div>
+                        <div class="stat-label">Perfect size</div>
+                    </div>
+                    <div class="stat-badge stat-2">
+                        <div class="stat-number">Fresh</div>
+                        <div class="stat-label">Daily</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description Side -->
+            <div class="col-lg-6">
+                <div class="description-wrapper">
+                    <h2 class="section-heading">A French Classic</h2>
+                    
+                    <p class="product-description">
+                        Our Éclair Vanille is a delicate pastry masterpiece featuring light choux 
+                        pastry filled with smooth vanilla cream and topped with glossy vanilla icing. 
+                        Each bite delivers the perfect balance of crispy shell and velvety filling.
+                    </p>
+
+                    <p class="product-description">
+                        Handcrafted fresh every morning using traditional French techniques and 
+                        premium Madagascar vanilla, this éclair embodies the elegance of Parisian 
+                        pâtisserie.
+                    </p>
+
+                    <!-- INGREDIENTS SECTION WITH INTERACTIVE JAVASCRIPT -->
+                    <div class="ingredients-section">
+                        <h3 class="ingredients-title">
+                            Ingredients 
+                            <button class="info-btn" id="allergenBtn">ℹ️ Allergen Info</button>
+                        </h3>
+                        
+                        <!-- Allergen Alert (Hidden by default, shown with JavaScript) -->
+                        <div class="allergen-alert" id="allergenAlert" style="display: none;">
+                            <strong>⚠️ Contains:</strong> Eggs, Dairy, Gluten, Vanilla
+                        </div>
+                        
+                        <div class="ingredients-grid">
+                            <!-- Each ingredient is clickable -->
+                            <div class="ingredient-item" onclick="showIngredientInfo('choux', 'Light pastry shell made from water, butter, flour, and eggs')">
+                                <span class="ingredient-icon">🥖</span>
+                                <span class="ingredient-name">Choux Pastry</span>
+                            </div>
+                            
+                            <div class="ingredient-item" onclick="showIngredientInfo('vanilla', 'Premium Madagascar vanilla for authentic flavor')">
+                                <span class="ingredient-icon">🌿</span>
+                                <span class="ingredient-name">Madagascar Vanilla</span>
+                            </div>
+                            
+                            <div class="ingredient-item" onclick="showIngredientInfo('cream', 'Fresh dairy cream whipped to perfection')">
+                                <span class="ingredient-icon">🥛</span>
+                                <span class="ingredient-name">Fresh Cream</span>
+                            </div>
+                            
+                            <div class="ingredient-item" onclick="showIngredientInfo('eggs', 'Farm-fresh eggs for rich texture')">
+                                <span class="ingredient-icon">🥚</span>
+                                <span class="ingredient-name">Fresh Eggs</span>
+                            </div>
+                            
+                            <div class="ingredient-item" onclick="showIngredientInfo('butter', 'Pure butter for authentic French taste')">
+                                <span class="ingredient-icon">🧈</span>
+                                <span class="ingredient-name">Pure Butter</span>
+                            </div>
+                            
+                            <div class="ingredient-item" onclick="showIngredientInfo('sugar', 'Fine sugar for the perfect sweetness')">
+                                <span class="ingredient-icon">🍬</span>
+                                <span class="ingredient-name">Fine Sugar</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Ingredient Info Display (JavaScript updates this) -->
+                        <div class="ingredient-info" id="ingredientInfo">
+                            <p>👆 Click any ingredient to learn more about it!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What Makes It Special -->
+<section class="special-section">
+    <div class="container">
+        <h2 class="section-heading text-center mb-5">What Makes It Special</h2>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="special-card">
+                    <div class="special-icon">👨‍🍳</div>
+                    <h3 class="special-title">Handcrafted</h3>
+                    <p class="special-text">Made fresh every morning by our skilled pâtissiers</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="special-card">
+                    <div class="special-icon">🇫🇷</div>
+                    <h3 class="special-title">Authentic Recipe</h3>
+                    <p class="special-text">Traditional French technique passed down through generations</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="special-card">
+                    <div class="special-icon">✨</div>
+                    <h3 class="special-title">Premium Quality</h3>
+                    <p class="special-text">Only the finest ingredients, no artificial flavors</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Making Process with Interactive Timeline -->
+<section class="process-section">
+    <div class="container">
+        <h2 class="section-heading text-center mb-5">How We Make It</h2>
+        
+        <!-- Interactive Step Selector -->
+        <div class="step-selector text-center mb-4">
+            <button class="step-btn active" onclick="showStep(1)">Step 1</button>
+            <button class="step-btn" onclick="showStep(2)">Step 2</button>
+            <button class="step-btn" onclick="showStep(3)">Step 3</button>
+            <button class="step-btn" onclick="showStep(4)">Step 4</button>
+        </div>
+        
+        <!-- Step Content (JavaScript switches between these) -->
+        <div class="step-content-container">
+            <div class="step-content active" id="step1">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h3>1. Prepare the Choux</h3>
+                        <p>We start by creating the perfect choux pastry - a delicate balance of water, butter, flour, and eggs. The dough is piped into elegant éclair shapes.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="step-number-display">01</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step-content" id="step2">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h3>2. Bake to Perfection</h3>
+                        <p>The éclairs are baked at precise temperature until golden brown and hollow inside, creating the perfect crispy shell that will hold our creamy filling.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="step-number-display">02</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step-content" id="step3">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h3>3. Fill with Vanilla Cream</h3>
+                        <p>Once cooled, we carefully fill each éclair with our signature vanilla pastry cream made with real Madagascar vanilla beans for authentic flavor.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="step-number-display">03</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step-content" id="step4">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h3>4. Glaze & Finish</h3>
+                        <p>Finally, we top each éclair with a smooth vanilla glaze that sets to a beautiful shine, completing this French masterpiece.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="step-number-display">04</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quantity Selector Section (JavaScript) -->
+<section class="order-section">
+    <div class="container">
+        <div class="order-card">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="order-title">Ready to Taste?</h2>
+                    <p class="order-text">Join us at Éclair Café and taste the difference that passion makes</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <a href="index.html#contact" class="btn order-btn">Visit Us</a>
+                    <a href="index.html#menu" class="btn explore-btn mt-3">Explore More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Footer -->
+<footer class="product-footer">
+    <div class="container text-center">
+        <p>&copy; 2025 Éclair Café. Crafted with love and coffee.</p>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script>
+// ===== JAVASCRIPT FEATURES =====
+
+// 1. ALLERGEN INFO TOGGLE
+// This function shows/hides the allergen information when user clicks the info button
+const allergenBtn = document.getElementById('allergenBtn');
+const allergenAlert = document.getElementById('allergenAlert');
+
+allergenBtn.addEventListener('click', function() {
+    // Toggle visibility
+    if (allergenAlert.style.display === 'none') {
+        allergenAlert.style.display = 'block';
+        allergenBtn.textContent = '✓ Allergen Info';
+        allergenBtn.style.background = '#4CAF50';
+    } else {
+        allergenAlert.style.display = 'none';
+        allergenBtn.textContent = 'ℹ️ Allergen Info';
+        allergenBtn.style.background = '#8B4513';
+    }
+});
+
+// 2. INGREDIENT INFO DISPLAY
+// This function shows details about each ingredient when clicked
+function showIngredientInfo(ingredientName, description) {
+    const infoBox = document.getElementById('ingredientInfo');
+    
+    // Update the info box with ingredient details
+    infoBox.innerHTML = `
+        <strong>📋 ${ingredientName.charAt(0).toUpperCase() + ingredientName.slice(1)}:</strong><br>
+        ${description}
+    `;
+    
+    // Add a highlight animation
+    infoBox.style.background = '#fff9e6';
+    setTimeout(() => {
+        infoBox.style.background = '#f9f9f9';
+    }, 1000);
+}
+
+// 3. INTERACTIVE STEP VIEWER
+// This function switches between different steps in the making process
+function showStep(stepNumber) {
+    // Hide all steps first
+    const allSteps = document.querySelectorAll('.step-content');
+    allSteps.forEach(step => {
+        step.classList.remove('active');
+    });
+    
+    // Remove active class from all buttons
+    const allButtons = document.querySelectorAll('.step-btn');
+    allButtons.forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Show the selected step
+    const selectedStep = document.getElementById('step' + stepNumber);
+    selectedStep.classList.add('active');
+    
+    // Highlight the selected button
+    const buttons = document.querySelectorAll('.step-btn');
+    buttons[stepNumber - 1].classList.add('active');
+}
+
+</script>
+
+</body>
+</html>
